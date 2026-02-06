@@ -1,0 +1,7 @@
+{
+  "prescription_id": "9bf1607f-00ff-4c16-830a-896bd319da1f",
+  "front_image": "iVBORw0KGgoAAAANSUhEUgAABjQAAAjGCAYAAABGeCfdAAAQAElEQVR4Aey9B9xs51Xeu1SsYqtLtmUj494bNmDjEhsbiG1s7gVC...",
+  "back_image": "",
+  "stored_at": "2026-02-05T11:46:33.913593",
+  "note": "Full images should be stored in blob storage (Supabase Storage) in production"
+}

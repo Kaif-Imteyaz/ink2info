@@ -1,0 +1,124 @@
+.env
+.env.*
+.env.local
+
+run.txt
+
+service-account*.json
+
+node_modules/
+**/node_modules/
+.pnp
+.pnp.js
+.yarn/install-state.gz
+
+# Next.js
+.next/
+out/
+build/
+.vercel
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts
+
+# Package manager logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.npm/
+
+#Python
+venv/
+**/venv/
+.venv/
+**/.venv/
+env/
+**/env/
+.Python
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+dist/
+build/
+eggs/
+*.egg-info/
+*.egg
+.eggs/
+wheels/
+*.whl
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-workspace
+*.sublime-project
+
+# Logs & Debug
+logs/
+*.log
+debug.log
+error.log
+
+# Database & Storage
+*.db
+web-api/data/*.json
+!web-api/data/.gitkeep
+
+# Misc
+*.bak
+*.backup
+*.tmp
+*.temp
+.cache/
+tmp/
+temp/
+
+# Model files (large)
+*.bin
+*.onnx
+*.pt
+*.pth
+*.h5
+*.pkl
+*.model
+
+Architecture.md

@@ -1,0 +1,2 @@
+# This file ensures the data folder exists in git
+# Actual JSON data files are ignored
