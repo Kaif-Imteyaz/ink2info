@@ -1,36 +1,59 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { HeroSection } from '@/components/landing/HeroSection';
-import { UserTypeCard } from '@/components/landing/UserTypeCard';
 import { UniversalQRScanner } from '@/components/shared/UniversalQRScanner';
 
-// Icons for each role
-const DoctorIcon = () => (
-  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 14v4m-2-2h4" />
-  </svg>
-);
+const FEATURES = [
+  {
+    title: 'Digital Prescription Writing',
+    description: 'Write prescriptions naturally on a digital canvas. Just like paper, but smarter.',
+    icon: (
+      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+      </svg>
+    ),
+    color: 'blue',
+  },
+  {
+    title: 'AI-Powered Extraction',
+    description: 'Handwritten text is automatically converted to structured digital records using AI.',
+    icon: (
+      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+    ),
+    color: 'purple',
+  },
+  {
+    title: 'Instant QR Sharing',
+    description: 'Patients get a universal QR code to share records with pharmacists and paramedics.',
+    icon: (
+      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+      </svg>
+    ),
+    color: 'green',
+  },
+  {
+    title: 'Role-Based Access',
+    description: 'Doctors, patients, pharmacists, and paramedics each see only what they need.',
+    icon: (
+      <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+      </svg>
+    ),
+    color: 'red',
+  },
+];
 
-const PatientIcon = () => (
-  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-  </svg>
-);
-
-const ChemistIcon = () => (
-  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-  </svg>
-);
-
-const ParamedicIcon = () => (
-  <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 11v4m-2-2h4" />
-  </svg>
-);
+const colorClasses: Record<string, { bg: string; text: string }> = {
+  blue: { bg: 'bg-blue-100', text: 'text-blue-600' },
+  purple: { bg: 'bg-purple-100', text: 'text-purple-600' },
+  green: { bg: 'bg-green-100', text: 'text-green-600' },
+  red: { bg: 'bg-red-100', text: 'text-red-600' },
+};
 
 export default function LandingPage() {
   const [showQRScanner, setShowQRScanner] = useState(false);
@@ -63,76 +86,49 @@ export default function LandingPage() {
         <UniversalQRScanner onClose={() => setShowQRScanner(false)} />
       )}
 
-      {/* Role Selection Section */}
+      {/* Core Features Section */}
       <section className="container mx-auto px-6 py-16 lg:py-24">
         <div className="text-center mb-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-            Choose Your Role
+            Core Features
           </h2>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Select how you want to use Ink2Info. Each role has tailored features designed for your needs.
+            Everything you need to digitize handwritten prescriptions and manage medical records securely.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
-          <UserTypeCard
-            role="doctor"
-            title="Doctor"
-            description="Manage patients, write digital prescriptions, and access complete medical histories."
-            features={[
-              'Write prescriptions on canvas',
-              'AI-powered text extraction',
-              'Patient history management',
-              'Add new patients'
-            ]}
-            icon={<DoctorIcon />}
-            color="blue"
-            userId="doc-001"
-          />
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+          {FEATURES.map((feature, index) => {
+            const colors = colorClasses[feature.color];
+            return (
+              <div
+                key={index}
+                className="p-6 bg-white rounded-2xl border border-gray-200 hover:shadow-lg transition-shadow"
+              >
+                <div className={`w-14 h-14 rounded-xl ${colors.bg} ${colors.text} flex items-center justify-center mb-4`}>
+                  {feature.icon}
+                </div>
+                <h3 className="text-xl font-semibold text-gray-900 mb-2">{feature.title}</h3>
+                <p className="text-gray-600">{feature.description}</p>
+              </div>
+            );
+          })}
+        </div>
 
-          <UserTypeCard
-            role="patient"
-            title="Patient"
-            description="Access your medical records, view prescriptions, and sync with external health apps."
-            features={[
-              'View all medical records',
-              'Generate secure QR codes',
-              'Create Health ID with ABHA'
-            ]}
-            icon={<PatientIcon />}
-            color="green"
-            userId="pat-001"
-          />
-
-          <UserTypeCard
-            role="chemist"
-            title="Chemist"
-            description="Scan patient QR codes to quickly access prescription details for dispensing."
-            features={[
-              'Scan patient QR codes',
-              'Search by ABHA ID (if available)',
-              'View prescription details',
-              'View doctor information'
-            ]}
-            icon={<ChemistIcon />}
-            color="purple"
-            userId="chem-001"
-          />
-
-          <UserTypeCard
-            role="paramedic"
-            title="Paramedic"
-            description="Quick access to critical patient information for emergency medical response."
-            features={[
-              'Emergency patient lookup',
-              'View allergies & medications',
-              'Access emergency contacts',
-              'Blood type & critical info'
-            ]}
-            icon={<ParamedicIcon />}
-            color="red"
-            userId="para-001"
-          />
+        {/* CTA Button */}
+        <div className="text-center mt-12">
+          <Link
+            href="/auth"
+            className="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 text-white rounded-xl font-medium hover:bg-gray-800 transition-colors"
+          >
+            Get Started
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </Link>
+          <p className="text-sm text-gray-500 mt-3">
+            Create an account or login to continue
+          </p>
         </div>
       </section>
 

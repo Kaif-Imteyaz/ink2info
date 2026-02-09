@@ -165,6 +165,23 @@ python app/main_model.py
 - Web API: http://localhost:8001
 - Model API: http://localhost:8000
 
+## Demo Credentials
+
+### Login
+| Role | Email | Password |
+|------|-------|----------|
+| Doctor | demo@doctor.com | demo1234 |
+| Patient | demo@patient.com | demo1234 |
+| Chemist | demo@chemist.com | demo1234 |
+| Paramedic | demo@paramedic.com | demo1234 |
+
+### QR Scanner Access (PIN: 1234)
+| Role | ID |
+|------|-----|
+| Doctor | doc-001 |
+| Chemist | chem-001 |
+| Paramedic | para-001 |
+
 ## Quick Start Guide
 
 1. **Register as Doctor** - Go to landing page, select "Doctor", register

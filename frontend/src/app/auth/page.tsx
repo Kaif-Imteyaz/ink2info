@@ -402,6 +402,48 @@ export default function AuthPage() {
             </button>
           </form>
 
+          {/* Demo Credentials */}
+          {mode === 'login' && (
+            <div className="mt-6 p-4 bg-amber-50 border border-amber-200 rounded-xl">
+              <p className="text-sm font-medium text-amber-800 mb-2">Demo Accounts</p>
+              <div className="grid grid-cols-2 gap-2 text-xs">
+                <button
+                  type="button"
+                  onClick={() => { setEmail('demo@doctor.com'); setPassword('demo1234'); setSelectedRole('doctor'); }}
+                  className="bg-white p-2 rounded-lg text-left hover:bg-blue-50 transition-colors"
+                >
+                  <span className="text-gray-500">Doctor</span>
+                  <p className="font-mono text-gray-700">demo@doctor.com</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setEmail('demo@patient.com'); setPassword('demo1234'); setSelectedRole('patient'); }}
+                  className="bg-white p-2 rounded-lg text-left hover:bg-green-50 transition-colors"
+                >
+                  <span className="text-gray-500">Patient</span>
+                  <p className="font-mono text-gray-700">demo@patient.com</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setEmail('demo@chemist.com'); setPassword('demo1234'); setSelectedRole('chemist'); }}
+                  className="bg-white p-2 rounded-lg text-left hover:bg-purple-50 transition-colors"
+                >
+                  <span className="text-gray-500">Chemist</span>
+                  <p className="font-mono text-gray-700">demo@chemist.com</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setEmail('demo@paramedic.com'); setPassword('demo1234'); setSelectedRole('paramedic'); }}
+                  className="bg-white p-2 rounded-lg text-left hover:bg-red-50 transition-colors"
+                >
+                  <span className="text-gray-500">Paramedic</span>
+                  <p className="font-mono text-gray-700">demo@paramedic.com</p>
+                </button>
+              </div>
+              <p className="text-xs text-amber-600 mt-2">Click to auto-fill credentials</p>
+            </div>
+          )}
+
           {/* Footer */}
           <div className="mt-6 text-center">
             <Link href="/" className="text-sm text-gray-500 hover:text-gray-700">
